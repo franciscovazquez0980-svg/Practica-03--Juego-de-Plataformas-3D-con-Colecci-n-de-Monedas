@@ -1,0 +1,91 @@
+[gd_scene load_steps=22 format=3 uid="uid://dx6on842eebmq"]
+
+[ext_resource type="Script" uid="uid://cm6o274uebruv" path="res://scripts/mundo.gd" id="1_5g5eo"]
+[ext_resource type="AudioStream" uid="uid://3pbsbb7l616c" path="res://scripts/Doom Eternal OST - The Only Thing They Fear Is You (Mick Gordon) [Doom Eternal Theme].ogg" id="1_6ba58"]
+[ext_resource type="Script" uid="uid://cbnwh778hmtmp" path="res://addons/zylann.hterrain/hterrain.gd" id="1_57gmc"]
+[ext_resource type="Resource" uid="uid://dckgwfdhx2mlv" path="res://terrain/data.hterrain" id="2_0crsg"]
+[ext_resource type="Script" uid="uid://dd7mu2lwbgi2f" path="res://addons/zylann.hterrain/hterrain_texture_set.gd" id="3_5g5eo"]
+[ext_resource type="Texture2D" uid="uid://c5g0f75cqx1ru" path="res://materials/Rock058_2K-PNG/Rock058_2K-PNG_Color.png" id="4_lwdvv"]
+[ext_resource type="Texture2D" uid="uid://dt1nkdt3x7xg5" path="res://materials/PavingStones080_2K-PNG/PavingStones080_2K-PNG_Color.png" id="5_qobow"]
+[ext_resource type="Texture2D" uid="uid://1pb0ynwkm41y" path="res://materials/Gravel024_2K-PNG/Gravel024_2K-PNG_Color.png" id="6_744hw"]
+[ext_resource type="Texture2D" uid="uid://bc4ehu8gokyg5" path="res://materials/Lava004_2K-PNG/Lava004_2K-PNG_Color.png" id="7_8wx08"]
+[ext_resource type="Texture2D" uid="uid://cd1q3pu5sasp6" path="res://materials/Rock058_2K-PNG/Rock058_2K-PNG_NormalDX.png" id="8_j2eq6"]
+[ext_resource type="Texture2D" uid="uid://dexi27twqy5tu" path="res://materials/PavingStones080_2K-PNG/PavingStones080_2K-PNG_NormalGL.png" id="9_0hui5"]
+[ext_resource type="Texture2D" uid="uid://dk867ux3dj6in" path="res://materials/Gravel024_2K-PNG/Gravel024_2K-PNG_NormalDX.png" id="10_sxlx8"]
+[ext_resource type="Texture2D" uid="uid://ep18i0n6xosd" path="res://materials/Lava004_2K-PNG/Lava004_2K-PNG_NormalDX.png" id="11_wnkqi"]
+[ext_resource type="Texture2D" uid="uid://dt0o7n3k4a011" path="res://Models/NightSkyHDRI004_1K-HDR.exr" id="13_0crsg"]
+[ext_resource type="PackedScene" uid="uid://b87svq8leyeyi" path="res://scenes/coin.tscn" id="15_lwdvv"]
+[ext_resource type="PackedScene" uid="uid://dwpwv6tbmiqas" path="res://scenes/player.tscn" id="16_qobow"]
+[ext_resource type="PackedScene" uid="uid://caogn7ueaxm0r" path="res://scenes/hud.tscn" id="17_744hw"]
+
+[sub_resource type="Resource" id="Resource_i7hqc"]
+script = ExtResource("3_5g5eo")
+mode = 0
+textures = [[ExtResource("4_lwdvv"), ExtResource("5_qobow"), ExtResource("6_744hw"), ExtResource("7_8wx08")], [ExtResource("8_j2eq6"), ExtResource("9_0hui5"), ExtResource("10_sxlx8"), ExtResource("11_wnkqi")]]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_5g5eo"]
+panorama = ExtResource("13_0crsg")
+
+[sub_resource type="Sky" id="Sky_lwdvv"]
+sky_material = SubResource("PanoramaSkyMaterial_5g5eo")
+
+[sub_resource type="Environment" id="Environment_qobow"]
+background_mode = 2
+sky = SubResource("Sky_lwdvv")
+
+[node name="Mundo" type="Node3D"]
+script = ExtResource("1_5g5eo")
+
+[node name="HTerrain" type="Node3D" parent="."]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+script = ExtResource("1_57gmc")
+_terrain_data = ExtResource("2_0crsg")
+chunk_size = 64
+collision_enabled = true
+collision_layer = 1
+collision_mask = 1
+shader_type = "Classic4Lite"
+custom_shader = null
+custom_globalmap_shader = null
+texture_set = SubResource("Resource_i7hqc")
+render_layers = 1
+cast_shadow = 1
+shader_params/u_ground_uv_scale = 20
+shader_params/u_depth_blending = true
+shader_params/u_triplanar = null
+shader_params/u_tile_reduction = null
+metadata/_custom_type_script = "uid://cbnwh778hmtmp"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="HTerrain"]
+transform = Transform3D(0.0019687708, -0.028909564, 0.12159507, -0.07748054, 0.09510759, 0.021661991, -0.097418465, -0.075611696, -0.02432398, 241.38197, 97.35095, 48.611725)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_6ba58")
+volume_db = -36.512
+autoplay = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_qobow")
+
+[node name="player" parent="." instance=ExtResource("16_qobow")]
+transform = Transform3D(46.684338, 0, 17.90454, 0, 49.999992, 0, -17.90454, 0, 46.684338, 1973.9438, 170.39583, 1580.2144)
+
+[node name="Coin" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 1392.4517, 66.37169, 1919.6498)
+
+[node name="Coin2" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 2694.4966, 61.439888, 2559.7817)
+
+[node name="Coin5" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 2862.4521, 36.47853, 1716.881)
+
+[node name="Coin6" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 3011.3652, 70.67764, 914.65186)
+
+[node name="Coin4" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 1728.1619, 77.59595, 2923.7485)
+
+[node name="Coin3" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 2678.9778, 365.88, 3330.5337)
+
+[node name="HUD" parent="." instance=ExtResource("17_744hw")]
